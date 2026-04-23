@@ -25,13 +25,13 @@ with st.sidebar:
     
     # Selector de Escenario (Vinculado a tus columnas de Excel)
     escenario_ui = st.selectbox("Tipo de Escenario", 
-                                 ["Educación Pública", "Educación Privada", "Sin compra de vivienda"])
+                                 ["Educación Pública", "Educación Privada", "Educación Pública Sin compra de vivienda"])
     
     # Mapeo de la selección a la columna real del Excel
     dict_escenarios = {
         "Educación Pública": "Ahorro (Ed Publica)",
         "Educación Privada": "Ahorro (Ed Privada)",
-        "Sin compra de vivienda": "Ahorro sin comprar vivienda"
+        "Educación Pública Sin compra de vivienda": "Ahorro sin comprar vivienda"
     }
     col_objetivo = dict_escenarios[escenario_ui]
 
@@ -97,7 +97,7 @@ with col1:
     
     st.divider()
     # MENSAJE DE CAPITAL SIN INVERTIR
-    st.warning(f"**Capital sin inversión:** Si no invirtieras nada y solo guardaras el dinero bajo el colchón, acabarías con **{sin_inversion:,.2f} €**.")
+    st.warning(f"**Capital sin inversión:** Si no invirtieras nada y solo guardaras el dinero bajo el colchón, a los 67 años acabarías con **{sin_inversion:,.2f} €**.")
     
     diferencia = media[-1] - sin_inversion
     st.success(f"La inversión te aporta un extra de **{diferencia:,.2f} €** de media.")
