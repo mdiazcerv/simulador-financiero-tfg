@@ -43,6 +43,26 @@ with st.sidebar:
         ["Conservador", "Medio", "Agresivo", "Dinámico"]
     )
     
+    info_perfiles = {
+        "Conservador": "Rentabilidad esperada: 2% · Volatilidad: 1%",
+        "Medio":       "Rentabilidad esperada: 4% · Volatilidad: 8%",
+        "Agresivo":    "Rentabilidad esperada: 7% · Volatilidad: 17%",
+        "Dinámico":    "⚙️ Configura tu propia estrategia por tramos de edad",
+    }
+    st.caption(info_perfiles[perfil])
+    
+    escenario_ui = st.selectbox(
+        "Tipo de Escenario",
+        ["Educación Pública", "Educación Privada", "Educación Pública Sin compra de vivienda"]
+    )
+    
+    dict_escenarios = {
+        "Educación Pública": "Ahorro (Ed Publica)",
+        "Educación Privada": "Ahorro (Ed Privada)",
+        "Educación Pública Sin compra de vivienda": "Ahorro sin comprar vivienda"
+    }
+    col_objetivo = dict_escenarios[escenario_ui]
+    
     escenario_ui = st.selectbox(
         "Tipo de Escenario",
         ["Educación Pública", "Educación Privada", "Educación Pública Sin compra de vivienda"]
